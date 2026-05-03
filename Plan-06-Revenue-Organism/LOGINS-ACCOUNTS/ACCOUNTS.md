@@ -10,7 +10,7 @@
 ### 1. GitHub (code repos — FREE)
 - URL: https://github.com/signup
 - Email: kstep40@gmail.com
-- Password: FreshG0d!GitHub#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 2. Vercel (auto-deploy — FREE)
@@ -21,21 +21,21 @@
 ### 3. OpenAI API (for AI-powered products)
 - URL: https://platform.openai.com/signup
 - Email: kstep40@gmail.com
-- Password: FreshG0d!OpenAI#26
+- Password: [SEE .env FILE]
 - $5 free credit to start
 - Status: [ ] CREATED
 
 ### 4. Anthropic API (Claude API access)
 - URL: https://console.anthropic.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Anthropic#26
+- Password: [SEE .env FILE]
 - Purpose: Power AI agents in your products
 - Status: [ ] CREATED
 
 ### 5. Stripe (payments)
 - URL: https://dashboard.stripe.com/register
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Stripe#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 6. Railway (cheap always-on hosting)

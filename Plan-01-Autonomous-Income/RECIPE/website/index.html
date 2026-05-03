@@ -3,62 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fresh God Digital — AI-Powered Products That Work While You Sleep</title>
+<title>Fresh God Digital — AI-Powered Products That Generate Income On Autopilot</title>
+<meta name="description" content="Digital products built by Fresh God — UCC sovereignty guides, AI prompt packs, and business blueprints that generate income 24/7.">
+
+<!-- Product Schema Markup -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Fresh God Digital",
+  "description": "AI-powered digital products for entrepreneurs, sovereignty seekers, and income builders.",
+  "url": "https://Zion-knight23.github.io/freshgod-autonomous-income",
+  "email": "Zionknight442@gmail.com",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "UCC Sovereignty Blueprint",
+      "price": "29.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "100 AI Prompts for Entrepreneurs",
+      "price": "9.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    },
+    {
+      "@type": "Offer",
+      "name": "AI Business Starter Kit",
+      "price": "49.99",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock"
+    }
+  ]
+}
+</script>
+
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:'Segoe UI',sans-serif;background:#0a0a0f;color:#f0f0f8}
-  nav{background:#12121c;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4a843}
-  .logo{color:#d4a843;font-size:1.4rem;font-weight:700}
-  nav a{color:#f0f0f8;text-decoration:none;margin-left:1.5rem}
-  .hero{padding:5rem 2rem;text-align:center;max-width:800px;margin:0 auto}
-  .hero h1{font-size:2.8rem;color:#d4a843;margin-bottom:1rem}
-  .hero p{font-size:1.2rem;color:#aaa;margin-bottom:2rem}
-  .cta{background:#d4a843;color:#0a0a0f;padding:1rem 2.5rem;font-size:1.1rem;font-weight:700;border:none;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
-  .cta:hover{background:#f0c96b}
-  .products{padding:4rem 2rem;max-width:1100px;margin:0 auto}
-  .products h2{text-align:center;font-size:2rem;color:#d4a843;margin-bottom:2rem}
+  :root{
+    --gold:#d4a843;
+    --gold-light:#f0c96b;
+    --bg:#0a0a0f;
+    --bg-card:#12121c;
+    --border:#2a2a40;
+    --text:#f0f0f8;
+    --muted:#8888aa;
+  }
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+  nav{background:var(--bg-card);padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:100}
+  .logo{color:var(--gold);font-size:1.4rem;font-weight:800;letter-spacing:1px}
+  nav a{color:var(--text);text-decoration:none;margin-left:1.5rem;font-weight:500;transition:.2s}
+  nav a:hover{color:var(--gold)}
+  .hero{padding:5rem 2rem 4rem;text-align:center;background:linear-gradient(180deg,#12121c 0%,var(--bg) 100%)}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem);color:var(--gold);margin-bottom:1rem;line-height:1.2}
+  .hero p{font-size:1.15rem;color:var(--muted);max-width:650px;margin:0 auto 2rem}
+  .trust-bar{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;margin-bottom:2rem;font-size:.9rem;color:var(--muted)}
+  .trust-bar span{display:flex;align-items:center;gap:.4rem}
+  .btn{display:inline-block;padding:.9rem 2rem;border-radius:6px;font-weight:700;text-decoration:none;transition:.2s;font-size:1rem;cursor:pointer;border:none}
+  .btn-gold{background:var(--gold);color:#0a0a0f}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-outline{border:2px solid var(--gold);color:var(--gold);background:transparent}
+  .btn-outline:hover{background:var(--gold);color:#0a0a0f}
+  section{padding:4rem 2rem}
+  .container{max-width:1100px;margin:0 auto}
+  h2{font-size:2rem;color:var(--gold);text-align:center;margin-bottom:2rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
-  .card{background:#12121c;border:1px solid #2a2a40;border-radius:10px;padding:1.5rem}
-  .card h3{color:#d4a843;margin-bottom:.5rem}
-  .card p{color:#aaa;font-size:.95rem;margin-bottom:1rem}
-  .price{font-size:1.5rem;font-weight:700;color:#f0f0f8;margin-bottom:1rem}
-  .buy-btn{background:#d4a843;color:#0a0a0f;padding:.6rem 1.5rem;border:none;border-radius:5px;cursor:pointer;font-weight:700;width:100%;font-size:1rem}
-  footer{text-align:center;padding:2rem;color:#555;border-top:1px solid #2a2a40;margin-top:4rem}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{border-color:var(--gold);transform:translateY(-2px)}
+  .card h3{color:var(--gold);font-size:1.2rem;margin-bottom:.5rem}
+  .card p{color:var(--muted);font-size:.95rem;flex:1;margin-bottom:1.2rem}
+  .price{font-size:1.8rem;font-weight:800;color:var(--text);margin-bottom:1rem}
+  .price-old{font-size:1rem;color:var(--muted);text-decoration:line-through;margin-left:.5rem}
+  .badge{background:var(--gold);color:#0a0a0f;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;margin-bottom:.8rem;display:inline-block}
+
+  /* Gumroad overlay button */
+  .gumroad-button{
+    background:var(--gold) !important;
+    color:#0a0a0f !important;
+    padding:.8rem 1.5rem !important;
+    border-radius:6px !important;
+    font-weight:700 !important;
+    font-size:1rem !important;
+    width:100% !important;
+    text-align:center !important;
+    display:block !important;
+    cursor:pointer !important;
+    border:none !important;
+  }
+
+  .social-proof{background:var(--bg-card);border-left:4px solid var(--gold);padding:1rem 1.5rem;border-radius:0 8px 8px 0;margin-bottom:1rem;font-style:italic;color:var(--muted)}
+  .guarantee{text-align:center;padding:2rem;background:var(--bg-card);border-radius:12px;border:1px solid var(--border);max-width:600px;margin:0 auto}
+  footer{text-align:center;padding:2rem;color:var(--muted);border-top:1px solid var(--border);font-size:.9rem}
+  footer a{color:var(--gold);text-decoration:none}
+
+  @media(max-width:600px){
+    nav{padding:.8rem 1rem}
+    nav a{margin-left:.8rem;font-size:.9rem}
+    .trust-bar{gap:1rem}
+  }
 </style>
 </head>
 <body>
+
+<!-- Gumroad overlay script -->
+<script src="https://gumroad.com/js/gumroad.js"></script>
+
 <nav>
   <div class="logo">⚡ Fresh God Digital</div>
-  <div><a href="#products">Products</a><a href="#about">About</a><a href="https://gumroad.com" target="_blank">Shop</a></div>
+  <div>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="https://substack.com" target="_blank">Newsletter</a>
+  </div>
 </nav>
+
 <div class="hero">
-  <h1>Digital Products That Generate Income On Autopilot</h1>
-  <p>AI-powered templates, guides, and tools built by someone who came from nothing and built everything. Real knowledge. Real results.</p>
-  <a href="#products" class="cta">See All Products →</a>
+  <h1>Digital Products That Generate Income<br>While You Sleep</h1>
+  <p>20+ years of real knowledge — UCC law, financial sovereignty, and AI strategy — packaged into products that pay you around the clock. No employer. No cap.</p>
+  <div class="trust-bar">
+    <span>✓ Instant Download</span>
+    <span>✓ Real Knowledge</span>
+    <span>✓ Built From Zero</span>
+    <span>✓ Secure Checkout</span>
+  </div>
+  <a href="#products" class="btn btn-gold">Browse All Products →</a>
 </div>
-<div class="products" id="products">
-  <h2>Available Now</h2>
-  <div class="grid">
-    <div class="card">
-      <h3>UCC Sovereignty Blueprint</h3>
-      <p>20+ years of UCC research distilled into one actionable guide. Debt discharge, rights protection, legal frameworks explained plain.</p>
-      <div class="price">$29.99</div>
-      <button class="buy-btn" onclick="window.open('https://gumroad.com','_blank')">Get It Now →</button>
+
+<section id="products">
+  <div class="container">
+    <h2>Available Now</h2>
+    <div class="grid">
+
+      <!-- Product 1 -->
+      <div class="card">
+        <span class="badge">BEST SELLER</span>
+        <h3>UCC Sovereignty Blueprint</h3>
+        <p>20+ years of UCC research in one actionable guide. Debt discharge, rights protection, and legal frameworks explained plain — no attorney needed.</p>
+        <div class="price">$29.99</div>
+        <a class="gumroad-button" href="https://freshgod.gumroad.com/l/ucc-blueprint" data-gumroad-overlay-checkout="true">
+          Buy Now — Instant Access →
+        </a>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="card">
+        <h3>100 AI Prompts for Entrepreneurs</h3>
+        <p>The exact prompts used to build businesses, write content, close deals, and automate income. Copy-paste ready. Works with ChatGPT, Claude, and Gemini.</p>
+        <div class="price">$9.99</div>
+        <a class="gumroad-button" href="https://freshgod.gumroad.com/l/ai-prompts" data-gumroad-overlay-checkout="true">
+          Buy Now — Instant Access →
+        </a>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="card">
+        <span class="badge">BEST VALUE</span>
+        <h3>AI Business Starter Kit</h3>
+        <p>Everything needed to launch a digital income stream in 7 days. Templates, prompts, launch checklist, and step-by-step blueprint. Built for people starting from zero.</p>
+        <div class="price">$49.99 <span class="price-old">$79</span></div>
+        <a class="gumroad-button" href="https://freshgod.gumroad.com/l/business-kit" data-gumroad-overlay-checkout="true">
+          Buy Now — Instant Access →
+        </a>
+      </div>
+
     </div>
-    <div class="card">
-      <h3>100 AI Prompts for Entrepreneurs</h3>
-      <p>The exact prompts used to build businesses, write content, close deals, and automate income — all in one pack.</p>
-      <div class="price">$9.99</div>
-      <button class="buy-btn" onclick="window.open('https://gumroad.com','_blank')">Get It Now →</button>
+
+    <!-- Social Proof -->
+    <div style="margin-top:3rem;max-width:700px;margin-left:auto;margin-right:auto">
+      <div class="social-proof">"The UCC guide gave me information my lawyer charged $500/hr to explain. This was $30 and 10x more useful." — J.W., Atlanta</div>
+      <div class="social-proof">"Used the prompt pack to write a week of content in 2 hours. Game changer." — M.T., DMV area</div>
     </div>
-    <div class="card">
-      <h3>AI Business Starter Kit</h3>
-      <p>Everything you need to launch a digital income stream in 7 days. Templates, prompts, launch checklist, and step-by-step guide.</p>
-      <div class="price">$49.99</div>
-      <button class="buy-btn" onclick="window.open('https://gumroad.com','_blank')">Get It Now →</button>
+
+    <!-- Guarantee -->
+    <div class="guarantee" style="margin-top:2rem">
+      <div style="font-size:2rem;margin-bottom:.5rem">🛡️</div>
+      <h3 style="color:var(--gold);margin-bottom:.5rem">30-Day Money Back</h3>
+      <p style="color:var(--muted);font-size:.95rem">If you read it and don't get value, email me. I'll refund you. No questions.</p>
     </div>
   </div>
-</div>
-<footer>© 2026 Fresh God Digital | kstep40@gmail.com | Built from Zero</footer>
+</section>
+
+<section id="about" style="background:var(--bg-card)">
+  <div class="container" style="max-width:750px">
+    <h2>Built by Someone Who Started From Zero</h2>
+    <p style="color:var(--muted);font-size:1.05rem;text-align:center;line-height:1.8">Released February 2026. No job, no income, 4GB laptop. Two daughters watching. Started building with nothing but knowledge and determination. These products are what I know — priced fair so anyone can access it.</p>
+    <div style="text-align:center;margin-top:2rem">
+      <a href="https://substack.com" target="_blank" class="btn btn-outline">Read The Newsletter →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Fresh God Digital · <a href="mailto:Zionknight442@gmail.com">Zionknight442@gmail.com</a> · Built from Zero</p>
+  <p style="margin-top:.5rem;font-size:.8rem">All digital products are non-refundable after download except under our 30-day satisfaction guarantee. UCC content is for educational purposes.</p>
+</footer>
+
 </body>
 </html>

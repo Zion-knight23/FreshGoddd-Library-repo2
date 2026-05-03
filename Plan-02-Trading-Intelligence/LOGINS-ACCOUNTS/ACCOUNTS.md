@@ -10,7 +10,7 @@
 ### 1. Substack (newsletter/paid subscription — FREE)
 - URL: https://substack.com/sign-in
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Substack#26
+- Password: [SEE .env FILE]
 - Publication name: "The Oracle Report" or "Fresh God Intelligence"
 - Purpose: Charge $10-29/month for daily market intel briefings
 - Status: [ ] CREATED
@@ -18,7 +18,7 @@
 ### 2. Coinbase (crypto — for personal use + affiliate)
 - URL: https://www.coinbase.com/signup
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Coinbase#26
+- Password: [SEE .env FILE]
 - Need: Photo ID for verification
 - Status: [ ] CREATED
 
@@ -31,7 +31,7 @@
 ### 4. Robinhood (stocks — free + referral program)
 - URL: https://robinhood.com/us/en/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Robin#26
+- Password: [SEE .env FILE]
 - Need: SSN, bank account
 - Referral bonus: Free stock per signup
 - Status: [ ] CREATED
@@ -40,7 +40,7 @@
 - URL: https://twitter.com/signup
 - Handle: @FreshGodOracle or @TheOracleReport
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Twitter#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ---

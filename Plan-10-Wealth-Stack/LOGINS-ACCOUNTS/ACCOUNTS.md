@@ -20,20 +20,20 @@
 ### 3. Mercury Bank (business banking — FREE)
 - URL: https://mercury.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Mercury#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 4. Fidelity (investment account — FREE)
 - URL: https://www.fidelity.com/open-account
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Fidelity#26
+- Password: [SEE .env FILE]
 - Open: Roth IRA + brokerage account
 - Status: [ ] CREATED
 
 ### 5. Coinbase (crypto)
 - URL: https://coinbase.com/signup
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Coinbase#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 6. Metamask Wallet
@@ -44,7 +44,7 @@
 ### 7. TurboTax / FreeTaxUSA (tax filing)
 - URL: https://www.freetaxusa.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!TaxUSA#26
+- Password: [SEE .env FILE]
 - Free federal filing
 - Status: [ ] CREATED
 

@@ -24,7 +24,7 @@
 ### 3. Business Bank Account — Mercury Bank (best free online)
 - URL: https://mercury.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Mercury#26
+- Password: [SEE .env FILE]
 - Need: EIN + LLC docs
 - No fees, free wire transfers
 - Status: [ ] CREATED
@@ -32,7 +32,7 @@
 ### 4. Wise (international transfers, low fees)
 - URL: https://wise.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Wise#26
+- Password: [SEE .env FILE]
 - Purpose: Receive international payments cheap
 - Status: [ ] CREATED
 

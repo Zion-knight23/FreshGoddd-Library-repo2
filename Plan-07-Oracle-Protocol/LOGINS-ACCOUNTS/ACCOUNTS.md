@@ -17,26 +17,26 @@
 ### 2. Beehiiv (newsletter alternative — better analytics)
 - URL: https://www.beehiiv.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Beehiiv#26
+- Password: [SEE .env FILE]
 - Free up to 2,500 subscribers
 - Status: [ ] CREATED
 
 ### 3. Tavily API (web search for AI agents)
 - URL: https://tavily.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Tavily#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 4. xAI API — Grok (market intelligence)
 - URL: https://x.ai/api
 - Email: kstep40@gmail.com
-- Password: FreshG0d!xAI#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 5. ConvertKit (email marketing)
 - URL: https://convertkit.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!ConKit#26
+- Password: [SEE .env FILE]
 - Free up to 1,000 subscribers
 - Status: [ ] CREATED
 

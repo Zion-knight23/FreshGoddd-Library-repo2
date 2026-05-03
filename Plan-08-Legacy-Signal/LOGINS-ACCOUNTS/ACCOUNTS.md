@@ -11,14 +11,14 @@
 - URL: https://twitter.com/signup
 - Handle: @FreshGodLegacy or @FreshGod
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Twitter#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 2. TikTok
 - URL: https://www.tiktok.com/signup
 - Username: @freshgod
 - Email: kstep40@gmail.com
-- Password: FreshG0d!TikTok#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ### 3. YouTube
@@ -30,7 +30,7 @@
 ### 4. Buffer (free social scheduler)
 - URL: https://buffer.com/signup
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Buffer#26
+- Password: [SEE .env FILE]
 - Connect Twitter, TikTok, Instagram, YouTube
 - Schedule posts across all platforms at once
 - Status: [ ] CREATED
@@ -38,14 +38,14 @@
 ### 5. Canva (FREE content creation)
 - URL: https://www.canva.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Canva#26
+- Password: [SEE .env FILE]
 - Purpose: Graphics, thumbnails, carousels
 - Status: [ ] CREATED
 
 ### 6. CapCut (FREE video editing)
 - URL: https://www.capcut.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!CapCut#26
+- Password: [SEE .env FILE]
 - Purpose: Edit TikTok/Reels/Shorts fast
 - Status: [ ] CREATED
 

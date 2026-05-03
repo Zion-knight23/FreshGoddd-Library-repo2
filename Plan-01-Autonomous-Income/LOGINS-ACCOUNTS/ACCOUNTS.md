@@ -11,7 +11,7 @@
 - URL: https://github.com/signup
 - Email: Zionknight442@gmail.com
 - Username: Zion-knight23
-- Password: FreshG0d!GitHub#26
+- Password: [SEE .env FILE]
 - Purpose: Host all code, deploy to Vercel/Netlify free
 - Status: [✓] CREATED
 
@@ -24,7 +24,7 @@
 ### 3. Stripe (payments)
 - URL: https://dashboard.stripe.com/register
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Stripe#26
+- Password: [SEE .env FILE]
 - Purpose: Collect payments for any digital product
 - Need: SSN or EIN, bank account for payouts
 - Status: [ ] CREATED
@@ -32,7 +32,7 @@
 ### 4. Gumroad (sell digital products — FREE)
 - URL: https://gumroad.com/signup
 - Email: Zionknight442@gmail.com
-- Password: FreshG0d!Gumroad#26
+- Password: [SEE .env FILE]
 - Purpose: Sell info products, templates, guides instantly
 - No code needed, takes 10% fee
 - Status: [✓] CREATED
@@ -40,7 +40,7 @@
 ### 5. Product Hunt (launch platform — FREE)
 - URL: https://www.producthunt.com/
 - Email: kstep40@gmail.com
-- Password: FreshG0d!PHunt#26
+- Password: [SEE .env FILE]
 - Purpose: Launch your product, get free traffic
 - Status: [ ] CREATED
 

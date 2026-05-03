@@ -11,14 +11,14 @@
 - URL: https://twitter.com/signup
 - Handle: @freshgodd_life
 - Email: Zionknight442@gmail.com
-- Password: FreshG0d!Twitter#26
+- Password: [SEE .env FILE]
 - Status: [✓] CREATED
 
 ### 2. TikTok Creator Account
 - URL: https://www.tiktok.com/signup
 - Username: @freshgod or @freshgodreal
 - Email: kstep40@gmail.com
-- Password: FreshG0d!TikTok#26
+- Password: [SEE .env FILE]
 - Purpose: Short video = fastest audience growth right now
 - Status: [ ] CREATED
 
@@ -31,7 +31,7 @@
 ### 4. Substack (written content + paid tier)
 - URL: https://substack.com
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Substack#26
+- Password: [SEE .env FILE]
 - Publication: "Fresh God — The Real Blueprint"
 - Free tier + $9.99/month paid
 - Status: [ ] CREATED
@@ -39,7 +39,7 @@
 ### 5. Gumroad (sell eBooks, courses, templates)
 - URL: https://gumroad.com
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Gumroad#26
+- Password: [SEE .env FILE]
 - First product: UCC/Sovereignty guide ($19.99)
 - Status: [ ] CREATED
 
@@ -47,7 +47,7 @@
 - URL: https://www.instagram.com/accounts/emailsignup/
 - Username: @freshgodofficial
 - Email: kstep40@gmail.com
-- Password: FreshG0d!Insta#26
+- Password: [SEE .env FILE]
 - Status: [ ] CREATED
 
 ---
