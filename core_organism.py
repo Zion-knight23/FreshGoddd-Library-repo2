@@ -7,12 +7,13 @@ Run: python core_organism.py
 """
 
 import os
-import re
 import json
+import time
 import datetime
 import requests
 import subprocess
 from google import genai
+from google.genai import errors as genai_errors
 from pathlib import Path
 from dotenv import load_dotenv
 
@@ -30,11 +31,29 @@ OUTPUT_DIR = Path("content_output") / TODAY
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────
-# 1. CALL GEMINI API
+# 1. CALL GEMINI API (fallback chain + retry)
 # ─────────────────────────────────────────
+GEMINI_MODELS = ["gemini-2.5-flash", "gemini-1.5-flash", "gemini-1.5-pro"]
+
 def call_gemini(prompt: str) -> str:
-    response = client.models.generate_content(model="gemini-2.0-flash", contents=prompt)
-    return response.text
+    last_error = None
+    for model in GEMINI_MODELS:
+        for attempt in range(3):
+            try:
+                response = client.models.generate_content(model=model, contents=prompt)
+                return response.text
+            except genai_errors.ServerError as e:
+                wait = 30 * (attempt + 1)
+                print(f"  [{model}] server error, retrying in {wait}s... ({e})")
+                time.sleep(wait)
+                last_error = e
+            except genai_errors.ClientError as e:
+                if "RESOURCE_EXHAUSTED" in str(e) or "429" in str(e):
+                    print(f"  [{model}] quota exhausted — trying next model...")
+                    last_error = e
+                    break
+                raise
+    raise last_error
 
 
 # ─────────────────────────────────────────
