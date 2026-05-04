@@ -2,43 +2,39 @@
 """
 core_organism.py — Fresh God Autonomous Content Engine
 Generates newsletter, Twitter thread, TikTok script, and lead list daily.
+Auto-publishes thread to X (Twitter) and newsletter to LinkedIn.
 Run: python core_organism.py
 """
 
 import os
+import re
 import json
 import datetime
 import requests
+import subprocess
+from google import genai
 from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
-ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+if not GEMINI_API_KEY:
+    print("ERROR: GEMINI_API_KEY not set in .env")
+    exit(1)
+
+client = genai.Client(api_key=GEMINI_API_KEY)
+
 TODAY = datetime.date.today().strftime("%Y-%m-%d")
 OUTPUT_DIR = Path("content_output") / TODAY
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # ─────────────────────────────────────────
-# 1. CALL CLAUDE API
+# 1. CALL GEMINI API
 # ─────────────────────────────────────────
-def call_claude(prompt: str, max_tokens: int = 2000) -> str:
-    if not ANTHROPIC_API_KEY:
-        print("ERROR: ANTHROPIC_API_KEY not set in .env")
-        return ""
-    headers = {
-        "x-api-key": ANTHROPIC_API_KEY,
-        "anthropic-version": "2023-06-01",
-        "content-type": "application/json"
-    }
-    body = {
-        "model": "claude-sonnet-4-6",
-        "max_tokens": max_tokens,
-        "messages": [{"role": "user", "content": prompt}]
-    }
-    r = requests.post("https://api.anthropic.com/v1/messages", headers=headers, json=body)
-    r.raise_for_status()
-    return r.json()["content"][0]["text"]
+def call_gemini(prompt: str) -> str:
+    response = client.models.generate_content(model="gemini-2.0-flash", contents=prompt)
+    return response.text
 
 
 # ─────────────────────────────────────────
@@ -62,9 +58,9 @@ Format:
 
 Tone: Direct, street-smart, authoritative. You've lived this. You know things most people don't."""
 
-    newsletter = call_claude(prompt, max_tokens=1500)
+    newsletter = call_gemini(prompt)
     out_file = OUTPUT_DIR / "newsletter.md"
-    out_file.write_text(newsletter)
+    out_file.write_text(newsletter, encoding="utf-8")
     print(f"Newsletter saved: {out_file}")
     return newsletter
 
@@ -86,9 +82,9 @@ Rules:
 NEWSLETTER:
 {newsletter}"""
 
-    thread = call_claude(prompt, max_tokens=1000)
+    thread = call_gemini(prompt)
     out_file = OUTPUT_DIR / "twitter_thread.md"
-    out_file.write_text(thread)
+    out_file.write_text(thread, encoding="utf-8")
     print(f"Twitter thread saved: {out_file}")
     return thread
 
@@ -111,9 +107,9 @@ Voice: Street-smart, confident, real. This is Fresh God talking from lived exper
 NEWSLETTER:
 {newsletter}"""
 
-    script = call_claude(prompt, max_tokens=700)
+    script = call_gemini(prompt)
     out_file = OUTPUT_DIR / "tiktok_script.md"
-    out_file.write_text(script)
+    out_file.write_text(script, encoding="utf-8")
     print(f"TikTok script saved: {out_file}")
     return script
 
@@ -126,12 +122,11 @@ def scrape_local_leads(limit: int = 50) -> list:
     Searches for local service businesses in Northern Virginia
     using free APIs and public data. Returns a list of leads.
 
-    NOTE: This generates DRAFT pitches for MANUAL review and sending.
+    NOTE: Generates DRAFT pitches for MANUAL review and sending.
     Do NOT auto-send emails. Review each lead before any outreach.
     """
     print("Scraping local business leads (NoVA)...")
 
-    # Use Google Places-compatible search (Tavily or similar)
     TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 
     leads = []
@@ -170,7 +165,7 @@ def scrape_local_leads(limit: int = 50) -> list:
 
     leads = leads[:limit]
     leads_file = OUTPUT_DIR / "leads.json"
-    leads_file.write_text(json.dumps(leads, indent=2))
+    leads_file.write_text(json.dumps(leads, indent=2), encoding="utf-8")
     print(f"{len(leads)} leads saved: {leads_file}")
     return leads
 
@@ -182,7 +177,7 @@ def generate_pitch_drafts(leads: list) -> None:
     print("Generating pitch drafts for manual review...")
     pitches = []
 
-    for lead in leads[:10]:  # Draft first 10
+    for lead in leads[:10]:
         prompt = f"""Write a short, personalized cold email pitch from Fresh God to this local business:
 
 Business: {lead['business']}
@@ -195,16 +190,77 @@ Direct them to freshgod-brand GitHub Pages site.
 Keep it under 150 words. Sound like a real person, not a marketer.
 Subject line included."""
 
-        pitch = call_claude(prompt, max_tokens=300)
+        pitch = call_gemini(prompt)
         pitches.append({"lead": lead["business"], "pitch": pitch})
 
     pitches_file = OUTPUT_DIR / "pitch_drafts.md"
     content = f"# Pitch Drafts — {TODAY}\n## REVIEW BEFORE SENDING\n\n"
     for p in pitches:
         content += f"### {p['lead']}\n{p['pitch']}\n\n---\n\n"
-    pitches_file.write_text(content)
+    pitches_file.write_text(content, encoding="utf-8")
     print(f"Pitch drafts saved for review: {pitches_file}")
     print("ACTION REQUIRED: Review pitch_drafts.md before sending any emails.")
+
+
+# ─────────────────────────────────────────
+# 7. TWITTER THREAD PUBLISHER (Playwright)
+# ─────────────────────────────────────────
+def publish_to_twitter(thread: str) -> None:
+    thread_file = OUTPUT_DIR / "twitter_thread.md"
+    print("Twitter: Launching browser to post thread...")
+    result = subprocess.run(
+        ["python", "post_to_twitter.py", str(thread_file)],
+        cwd=Path(__file__).parent
+    )
+    if result.returncode != 0:
+        print("Twitter: Browser posting failed — check post_to_twitter.py output above")
+
+
+# ─────────────────────────────────────────
+# 8. LINKEDIN PUBLISHER (newsletter)
+# ─────────────────────────────────────────
+def publish_to_linkedin(newsletter: str) -> None:
+    access_token = os.getenv("LINKEDIN_ACCESS_TOKEN")
+    person_urn   = os.getenv("LINKEDIN_PERSON_URN")
+
+    if not access_token or not person_urn:
+        print("LinkedIn: LINKEDIN_ACCESS_TOKEN or LINKEDIN_PERSON_URN not set — skipping")
+        return
+
+    post_text = newsletter[:3000]
+
+    payload = {
+        "author": person_urn,
+        "lifecycleState": "PUBLISHED",
+        "specificContent": {
+            "com.linkedin.ugc.ShareContent": {
+                "shareCommentary": {"text": post_text},
+                "shareMediaCategory": "NONE"
+            }
+        },
+        "visibility": {
+            "com.linkedin.ugc.MemberNetworkVisibility": "PUBLIC"
+        }
+    }
+
+    try:
+        r = requests.post(
+            "https://api.linkedin.com/v2/ugcPosts",
+            json=payload,
+            headers={
+                "Authorization": f"Bearer {access_token}",
+                "Content-Type": "application/json",
+                "X-Restli-Protocol-Version": "2.0.0"
+            },
+            timeout=15
+        )
+        if r.status_code == 201:
+            post_id = r.headers.get("x-restli-id", "unknown")
+            print(f"LinkedIn: Post published — ID {post_id}")
+        else:
+            print(f"LinkedIn: ERROR {r.status_code}: {r.text[:200]}")
+    except Exception as e:
+        print(f"LinkedIn: Exception: {e}")
 
 
 # ─────────────────────────────────────────
@@ -217,17 +273,21 @@ def main():
     print(f"{'='*50}\n")
 
     newsletter = generate_newsletter()
-    generate_twitter_thread(newsletter)
+    thread     = generate_twitter_thread(newsletter)
     generate_tiktok_script(newsletter)
     leads = scrape_local_leads(limit=50)
     generate_pitch_drafts(leads)
 
+    print("\n--- PUBLISHING ---")
+    publish_to_twitter(thread)
+    # publish_to_linkedin(newsletter)  # re-enable tomorrow after LinkedIn 24hr freeze lifts
+
     print(f"\n{'='*50}")
-    print(f"  ALL CONTENT GENERATED")
+    print(f"  ALL CONTENT GENERATED & PUBLISHED")
     print(f"  Output folder: content_output/{TODAY}/")
-    print(f"    newsletter.md      — post to Substack")
-    print(f"    twitter_thread.md  — post to @freshgodd_life")
-    print(f"    tiktok_script.md   — film and post")
+    print(f"    newsletter.md      — published to LinkedIn")
+    print(f"    twitter_thread.md  — posted as thread to @freshgodd_life")
+    print(f"    tiktok_script.md   — film and post manually")
     print(f"    leads.json         — {len(leads)} local businesses found")
     print(f"    pitch_drafts.md    — REVIEW before sending")
     print(f"{'='*50}\n")

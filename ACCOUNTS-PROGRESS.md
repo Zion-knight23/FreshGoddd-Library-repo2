@@ -20,12 +20,12 @@
 
 | Platform | Next Step |
 |----------|-----------|
-| TikTok | Do from phone — email: Zionknight442@gmail.com / pass: FreshG0d!TikTok#26 / try username: freshgodd_life |
-| Canva | canva.com/signup |
-| Buffer | buffer.com/signup |
-| LinkedIn | linkedin.com/signup |
-| HubSpot CRM | app.hubspot.com/signup-hubspot/crm |
-| Calendly | calendly.com/signup |
+| TikTok | @freshgodd_life / Zionknight442@gmail.com / FreshG0dTik26@ | [✓] DONE |
+| Canva | Zionknight442@gmail.com / Google SSO — no password | [✓] DONE |
+| Buffer | Zionknight442@gmail.com / FreshG0d!Buffer#26 / Twitter connected | [✓] DONE |
+| LinkedIn | Zionknight442@gmail.com / FreshG0d!LinkedIn#26 / Name: Zion Knight | [✓] DONE |
+| HubSpot CRM | Zionknight442@gmail.com / FreshG0d!HubSpot#26 / Company: Fresh God | [✓] DONE |
+| Calendly | SKIPPED — executive decision, enough distribution channels |
 
 ---
 
